@@ -1,0 +1,27 @@
+# One-command backend deployment:  docker compose up --build
+# Then point the app's Settings -> API base URL at http://<host>:8000
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - kiksma-media:/data/media
+      - kiksma-data:/srv
+    env_file:
+      - ./backend/.env            # optional: keep all keys in backend/.env
+    environment:
+      # Anything set here overrides backend/.env. NEVER bake AI keys into images.
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-backend-env}
+      - TTS_PROVIDER=${TTS_PROVIDER:-mock}
+      - TRANSLATION_PROVIDER=${TRANSLATION_PROVIDER:-openai}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  kiksma-media:
+  kiksma-data:
