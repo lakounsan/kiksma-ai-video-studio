@@ -1,0 +1,38 @@
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+*.log
+npm-debug.*
+
+# Env & secrets
+.env
+.env.local
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Backend runtime
+backend/kiksma.db
+backend/*.db
+backend/media/
+media/
+
+# EAS / native
+.eas/
+ios/
+android/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
