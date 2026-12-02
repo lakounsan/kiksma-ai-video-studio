@@ -17,8 +17,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 COPY fonts ./fonts
 
-# unpack the base64-packed font if the binary blob is absent (API-based clones)
-RUN python3 -c "import base64, glob, os; p = sorted(glob.glob('fonts/NotoSansKhmer-Regular.ttf.b64.part*')); open('fonts/NotoSansKhmer-Regular.ttf', 'wb').write(base64.b64decode(b''.join(open(f, 'rb').read() for f in p))) if not os.path.exists('fonts/NotoSansKhmer-Regular.ttf') else None"
+# fetch the bundled Noto Sans Khmer font (SHA-256-pinned) for subtitle burning;
+# if the download fails, the system Noto fonts installed above cover Khmer glyphs
+RUN python3 -c "import hashlib, os, urllib.request as u; f = 'fonts/NotoSansKhmer-Regular.ttf'; data = u.urlopen('https://raw.githubusercontent.com/notofonts/notofonts.github.io/main/fonts/NotoSansKhmer/hinted/ttf/NotoSansKhmer-Regular.ttf', timeout=60).read(); (open(f, 'wb').write(data) if hashlib.sha256(data).hexdigest() == 'e66675f2082788f0511a714bef5a1748928294b38c8e286a96ea73a864b5e605' and not os.path.exists(f) else None)" \
+    || echo "bundled font download skipped - system Noto fonts will be used"
 
 ENV MEDIA_DIR=/data/media
 RUN mkdir -p /data/media

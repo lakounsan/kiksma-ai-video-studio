@@ -68,9 +68,10 @@ kiksma-ai-video-studio/
 python scripts/restore_assets.py
 ```
 
-This unpacks the bundled Noto Sans Khmer font and the four Expo app icons from
-their base64-packed parts (binary blobs are stored as byte-exact `.partNN` slices so the repo works
-with API-based deployment paths). The script is idempotent and checksum-verified.
+This downloads the bundled Noto Sans Khmer font from the official notofonts
+release (pinned by SHA-256) and unpacks the four Expo app icons from their
+base64-packed `.partNN` slices (binary blobs are stored byte-exact so the repo
+works with API-based deployment paths). The script is idempotent and checksum-verified.
 
 ### 1. Run the backend
 

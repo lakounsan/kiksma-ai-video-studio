@@ -27,8 +27,9 @@ Verify FFmpeg can see the Khmer font:
 fc-list | grep -i khmer    # should print at least one Noto Sans Khmer face
 ```
 
-The repo also bundles its own Noto Sans Khmer font + Expo app icons, stored
-base64-packed. Unpack them once after cloning (idempotent, checksum-verified):
+The repo ships the four Expo app icons as base64-packed slices and fetches its
+bundled Noto Sans Khmer font from the official notofonts release (SHA-256-pinned).
+Restore them once after cloning (idempotent, checksum-verified):
 
 ```bash
 python scripts/restore_assets.py
